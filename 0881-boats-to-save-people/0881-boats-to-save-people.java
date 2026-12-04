@@ -1,15 +1,20 @@
 class Solution {
     public int numRescueBoats(int[] people, int limit) {
         Arrays.sort(people);
-        int boat=0,left=0,right=people.length-1;
-        while(left<=right){
-            if(people[left]+people[right]<=limit){
-                left++;
-                right--;
-            }else{
-                right--;
+        int n=people.length,boat=0;
+        int i=0,j=n-1;
+        while(i<=j){
+            if(i==j){
+                boat++; j--;
+                break;
             }
-            boat++;
+            int sum=people[i]+people[j];
+            if(sum>limit){
+                boat++;
+                j--;
+            }else{
+                boat++; i++; j--;
+            }
         }
         return boat;
     }
